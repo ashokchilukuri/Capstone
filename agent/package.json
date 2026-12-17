@@ -1,0 +1,14 @@
+{
+  "name": "playclay-lead-analysis-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Staging agent that reads PlayClay leads and writes the analysis. The Angular app displays the result.",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.716.0"
+  }
+}

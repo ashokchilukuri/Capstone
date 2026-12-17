@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "zoho-projects": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@latest",
+        "https://zprojects.zohomcp.com/mcp/message",
+        "--transport",
+        "http-only",
+        "--disable-resource-parameter"
+      ]
+    }
+  }
+}

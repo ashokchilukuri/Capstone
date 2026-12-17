@@ -1,0 +1,9 @@
+FEATURE_FLAG=true
+PORT=8080
+WEB_ORIGIN=http://localhost:4200
+SESSION_SECRET=
+BEDROCK_MODEL_ID=
+COOKIE_SECURE=false
+PLAYCLAY_LOGIN_URL=https://api.devfocal.net/dev/baton/auth/playclay/login/v1
+PLAYCLAY_LEADS_URL=https://ycf2a8ddeg.execute-api.ap-south-1.amazonaws.com/dev/playclay/leads
+PLAYCLAY_ACTIVITY_URL=https://ycf2a8ddeg.execute-api.ap-south-1.amazonaws.com/dev/playclay/activity
