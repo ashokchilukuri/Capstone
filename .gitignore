@@ -1,3 +1,5 @@
 node_modules/
 .env
 agent/.env
+web/test-results/
+web/playwright-report/

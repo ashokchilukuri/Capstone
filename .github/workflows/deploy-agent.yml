@@ -1,0 +1,55 @@
+name: Test and deploy agent
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "agent/**"
+      - "PlayClayLeadAnalysis/**"
+      - ".github/workflows/deploy-agent.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: agent/package-lock.json
+
+      - name: Run agent tests
+        working-directory: agent
+        run: |
+          npm ci
+          npm test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install AgentCore CLI
+        run: npm install -g @aws/agentcore@1.7.0
+
+      - name: Sign in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_AGENT_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Deploy the runtime
+        working-directory: PlayClayLeadAnalysis
+        run: agentcore deploy --target default

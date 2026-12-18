@@ -1,0 +1,52 @@
+{
+  "name": "PlayClayLeadAnalysis",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [
+    {
+      "name": "LeadAnalysis",
+      "build": "Container",
+      "entrypoint": "main.js",
+      "codeLocation": "app/LeadAnalysis",
+      "dockerfile": "Dockerfile",
+      "buildContextPath": "../agent",
+      "envVars": [
+        {
+          "name": "FEATURE_FLAG",
+          "value": "true"
+        },
+        {
+          "name": "BEDROCK_MODEL_ID",
+          "value": "global.anthropic.claude-opus-5-5"
+        },
+        {
+          "name": "PLAYCLAY_ORG_ID",
+          "value": "5eafefe31d552e0008e66584"
+        },
+        {
+          "name": "PLAYCLAY_LOGIN_URL",
+          "value": "https://api.devfocal.net/dev/baton/auth/playclay/login/v1"
+        },
+        {
+          "name": "PLAYCLAY_LEADS_URL",
+          "value": "https://ycf2a8ddeg.execute-api.ap-south-1.amazonaws.com/dev/playclay/leads"
+        },
+        {
+          "name": "PLAYCLAY_ACTIVITY_URL",
+          "value": "https://ycf2a8ddeg.execute-api.ap-south-1.amazonaws.com/dev/playclay/activity"
+        }
+      ],
+      "networkMode": "PUBLIC",
+      "protocol": "HTTP"
+    }
+  ],
+  "memories": [],
+  "knowledgeBases": [],
+  "credentials": [],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [],
+  "policyEngines": [],
+  "configBundles": [],
+  "harnesses": []
+}

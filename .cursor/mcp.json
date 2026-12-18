@@ -10,6 +10,11 @@
         "http-only",
         "--disable-resource-parameter"
       ]
+    },
+    "github": {
+      "command": "node",
+      "args": ["${workspaceFolder}/.cursor/github-mcp.mjs"],
+      "env": {}
     }
   }
 }

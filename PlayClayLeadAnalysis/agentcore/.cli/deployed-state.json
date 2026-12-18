@@ -1,0 +1,10 @@
+{
+  "targets": {
+    "default": {
+      "stackArn": "arn:aws:cloudformation:ap-south-1:463994100217:stack/AgentCore-PlayClayLeadAnalysis-default/b94aa3c0-fa45-11f1-9db9-02ffd1fbbf9d",
+      "resources": {
+        "credentials": {}
+      }
+    }
+  }
+}

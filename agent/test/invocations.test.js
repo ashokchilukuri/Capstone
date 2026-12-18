@@ -114,3 +114,17 @@ test("invocations login, list, and analysis use the PlayClay session", async () 
   assert.equal(body.aiSummary.statements[0].text, "The lead is on file.");
   assert.deepEqual(body.duplicateIds, ["L2"]);
 });
+
+test("leads returns the first page for a signed-in session", async () => {
+  const app = handler();
+  const denied = await call(app, { action: "leads" });
+  assert.equal(denied.status, 401);
+
+  const page = await call(app, { action: "leads", session, page: 1 });
+  const body = JSON.parse(page.body);
+  assert.equal(page.status, 200);
+  assert.equal(body.page, 1);
+  assert.equal(body.total, 1);
+  assert.equal(body.leads[0].id, "L1");
+  assert.equal(body.leads[0].companyName, "Analytical");
+});
